@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayat AI — Free Android AI Assistant (by Neon Labs)</title>
+<meta name="description" content="Hayat AI v2.0 — 100% free Android AI assistant. No subscription, direct APK.">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--cyan:#00f0ff;--purple:#a855f7;--bg:#000;--glass:rgba(255,255,255,.05);--bd:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:#eaf6ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;width:380px;height:380px;border-radius:50%;filter:blur(120px);opacity:.25;z-index:-1;pointer-events:none}
+body::before{background:var(--cyan);top:-120px;left:-120px}
+body::after{background:var(--purple);bottom:-120px;right:-120px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:56px 0}
+h1,h2,h3{line-height:1.2}
+h2{font-size:clamp(1.5rem,5vw,2.2rem);text-align:center;margin-bottom:8px}
+h2 span,h1 span{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#9fb3c8;margin-bottom:28px}
+nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.logo{font-weight:800;color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+nav a.l{color:#cfe;text-decoration:none;font-size:.9rem;margin-left:14px}
+@media(max-width:560px){nav a.l{display:none}}
+.badge{display:inline-block;padding:7px 16px;border-radius:99px;border:1px solid var(--cyan);color:var(--cyan);font-size:.82rem;font-weight:700;background:rgba(0,240,255,.08);box-shadow:0 0 14px rgba(0,240,255,.35)}
+.hero{text-align:center;padding:60px 0 40px}
+.hero h1{font-size:clamp(2rem,8vw,3.6rem);margin:18px 0 12px}
+.hero p{max-width:600px;margin:0 auto 24px;color:#b6c8da}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:1rem;padding:14px 26px;border-radius:14px;color:#000;background:linear-gradient(90deg,var(--cyan),var(--purple));box-shadow:0 0 24px rgba(0,240,255,.45),0 0 40px rgba(168,85,247,.3);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.btn.sm{padding:9px 16px;font-size:.88rem;border-radius:10px}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan);box-shadow:none}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:18px;padding:20px;backdrop-filter:blur(14px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 0 22px rgba(0,240,255,.2)}
+.card.sel{border-color:var(--purple);box-shadow:0 0 26px rgba(168,85,247,.5)}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.stat{text-align:center}
+.stat b{display:block;font-size:1.8rem;color:var(--cyan);text-shadow:0 0 14px var(--cyan)}
+.stat span{color:#9fb3c8;font-size:.88rem}
+.ico{font-size:2rem;margin-bottom:8px}
+.card h3{margin-bottom:4px}
+.tag{color:#9fb3c8;font-size:.9rem;margin-bottom:10px}
+ul.f{list-style:none;margin-bottom:14px;font-size:.9rem}
+ul.f li::before{content:"✓ ";color:var(--cyan)}
+.ctrl{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:22px}
+.seg{display:flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;color:#cfe;border:0;padding:8px 14px;cursor:pointer}
+.seg button.on{background:var(--purple);color:#fff}
+.ctrl label{display:flex;align-items:center;gap:8px;font-size:.9rem}
+input[type=range]{accent-color:var(--cyan)}
+.note{text-align:center;color:#8aa;font-size:.8rem;margin-top:12px}
+.preview{margin-top:22px;min-height:90px;border:1px dashed var(--purple);border-radius:16px;padding:18px;background:rgba(168,85,247,.06)}
+.preview .q{color:var(--cyan);font-size:.85rem;margin-bottom:6px}
+.step{text-align:center}
+.step .n{width:46px;height:46px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#000;background:linear-gradient(135deg,var(--cyan),var(--purple));box-shadow:0 0 18px var(--cyan)}
+.cta{text-align:center}
+footer{border-top:1px solid var(--bd);text-align:center;padding:30px 18px 40px;color:#9fb3c8;font-size:.9rem}
+footer .btn{margin-top:14px}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.fade.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">⚡ Hayat AI</div>
+  <div><a class="l" href="#voice">Awaz</a><a class="l" href="#agents">Agents</a><a class="l" href="#install">Install</a>
+  <a class="btn sm" href="#download" style="margin-left:14px">Free APK</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="badge">100% Free Forever • No Subscription • Direct APK</span>
+  <h1>Hayat AI <span>v2.0</span><br>Aapka Free Android AI Assistant</h1>
+  <p>Hinglish mein baat karo, calls, reminders, padhai aur content — sab kuch hands-free. Koi payment nahi, koi login nahi. By <b>Neon Labs</b>.</p>
+  <a class="btn" href="hayat-ai-v2.0.apk" download id="download">Download Hayat AI v2.0 (Free APK)
+    <small>Lightweight APK • Android 6.0+ compatible</small></a>
+  <div style="margin-top:16px"><span class="badge">100% Free Forever • No Subscription • Direct APK</span></div>
+</div></header>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="grid g4">
+    <div class="card stat fade"><b id="users">0</b><span>Active Free Users</span></div>
+    <div class="card stat fade"><b>4.9 ★</b><span>User Rating</span></div>
+    <div class="card stat fade"><b>Lightweight</b><span>Small APK Size</span></div>
+    <div class="card stat fade"><b>100% Free</b><span>No Subscription</span></div>
+  </div>
+</div></section>
+
+<section id="voice"><div class="wrap">
+  <h2>Choose Your <span>Voice (Awaz)</span></h2>
+  <p class="sub">Apni pasand ki awaz chuno aur live sample suno — browser ki free speech engine se.</p>
+  <div class="ctrl">
+    <div><div class="note" style="margin:0 0 4px">Speed</div>
+      <div class="seg" id="speedSeg"><button data-v="0.7">Slow</button><button data-v="1" class="on">Normal</button><button data-v="1.4">Fast</button></div></div>
+    <label>Pitch <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1"><span id="pv">1.0</span></label>
+  </div>
+  <div class="grid g4" id="voices"></div>
+  <p class="note" id="vnote">Tip: Awaz aapke device/browser ki installed voices par depend karti hai.</p>
+</div></section>
+
+<section id="agents"><div class="wrap">
+  <h2>Specialized <span>AI Agents</span></h2>
+  <p class="sub">Alag kaam ke liye alag agent. Ek chuno aur demo try karo.</p>
+  <div class="grid g4" id="agentGrid"></div>
+  <div class="preview" id="preview"><div class="q">Mini Preview</div><div id="pout">Kisi agent par "Try Demo Prompt" dabao — yahan sample reply dikhega.</div></div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>3-Step <span>Free Install</span> Guide</h2>
+  <p class="sub">Sirf 1 minute. Koi login nahi, koi payment nahi.</p>
+  <div class="grid g3">
+    <div class="card step fade"><div class="n">1</div><h3>Free APK Download</h3><p class="tag">1 click, no login.</p></div>
+    <div class="card step fade"><div class="n">2</div><h3>Install &amp; Allow</h3><p class="tag">Android phone mein install karo aur voice permission allow karo.</p></div>
+    <div class="card step fade"><div class="n">3</div><h3>Agent + Awaz Chuno</h3><p class="tag">Apna pasandida Agent aur Awaz select karke use shuru karo.</p></div>
+  </div>
+  <div class="cta" style="margin-top:30px">
+    <a class="btn" href="hayat-ai-v2.0.apk" download>Download Hayat AI v2.0 (Free APK)<small>Lightweight APK • Android 6.0+ compatible</small></a>
+    <p class="note">Install ke time "Unknown sources / Install unknown apps" allow karna pad sakta hai.</p>
+  </div>
+</div></section>
+
+<footer>
+  <span class="badge">100% Free Forever • No Subscription • Direct APK</span>
+  <p style="margin-top:14px"><b>Neon Labs • Hayat AI v2.0 • 100% Free Android Assistant</b></p>
+  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/910000000000?text=Hi%20Neon%20Labs%2C%20mujhe%20Hayat%20AI%20ke%20baare%20mein%20help%20chahiye">💬 WhatsApp / Contact Support</a>
+</footer>
+
+<script>
+// ---------- Voice system ----------
+const VOICES=[
+ {id:"classic",name:"Hayat Classic",desc:"Friendly Hinglish Voice",icon:"😊",lang:"hi-IN",gender:"any",p:1,r:1,text:"Namaste! Main Hayat hoon, aapka free AI assistant. Bataiye, aaj main aapki kya madad karun?"},
+ {id:"aarav",name:"Aarav Deep",desc:"Calm Male Assistant",icon:"🎧",lang:"en-IN",gender:"male",p:.7,r:.9,text:"Hello, I am Aarav. Take a deep breath. I will handle your tasks calmly and clearly."},
+ {id:"zoya",name:"Zoya Soft",desc:"Warm Female Voice",icon:"🌸",lang:"hi-IN",gender:"female",p:1.3,r:.95,text:"Hi, main Zoya hoon. Aapka din shaandaar ho! Main hamesha aapke saath hoon."},
+ {id:"turbo",name:"Turbo Pro",desc:"Fast & Direct Command Voice",icon:"⚡",lang:"en-US",gender:"any",p:1,r:1.35,text:"Turbo Pro online. Alarm set. Call ready. Command received. Executing now."}
+];
+let speed=1,pitchAdj=1,sysVoices=[];
+const synth=window.speechSynthesis;
+function loadV(){sysVoices=synth?synth.getVoices():[]}
+if(synth){loadV();synth.onvoiceschanged=loadV}
+function pick(v){
+  const base=v.lang.split("-")[0];
+  let list=sysVoices.filter(x=>x.lang.replace("_","-").toLowerCase().startsWith(base));
+  if(!list.length)list=sysVoices.filter(x=>x.lang.toLowerCase().startsWith("en"));
+  if(v.gender!=="any"){
+    const re=v.gender==="female"?/female|zira|heera|veena|samantha|google.*(hindi|uk english female)|swara/i:/male|david|ravi|hemant|mark|google.*us english|prabhat/i;
+    const g=list.filter(x=>re.test(x.name)&&(v.gender==="female"||!/female/i.test(x.name)));
+    if(g.length)return g[0];
+  }
+  return list[0]||null;
+}
+function speak(v,btn){
+  if(!synth){alert("Aapka browser speech synthesis support nahi karta. Chrome/Edge try karo.");return}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(v.text);
+  const vo=pick(v);if(vo){u.voice=vo;u.lang=vo.lang}else u.lang=v.lang;
+  u.rate=Math.min(2,v.r*speed);
+  u.pitch=Math.min(2,Math.max(0,v.p*pitchAdj));
+  document.querySelectorAll("#voices .card").forEach(c=>c.classList.remove("sel"));
+  btn.closest(".card").classList.add("sel");
+  const old=btn.textContent;btn.textContent="🔊 Playing...";
+  u.onend=u.onerror=()=>btn.textContent=old;
+  synth.speak(u);
+  localStorage.setItem("hayatVoice",v.id);
+}
+document.getElementById("voices").innerHTML=VOICES.map(v=>`
+ <div class="card fade"><div class="ico">${v.icon}</div><h3>${v.name}</h3><p class="tag">${v.desc}</p>
+ <button class="btn sm" data-id="${v.id}">▶ Play Sample</button></div>`).join("");
+document.getElementById("voices").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-id]");if(!b)return;
+  speak(VOICES.find(x=>x.id===b.dataset.id),b);
+});
+document.getElementById("speedSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  speed=parseFloat(b.dataset.v);
+  document.querySelectorAll("#speedSeg button").forEach(x=>x.classList.toggle("on",x===b));
+});
+const pr=document.getElementById("pitch");
+pr.addEventListener("input",()=>{pitchAdj=parseFloat(pr.value);document.getElementById("pv").textContent=pitchAdj.toFixed(1)});
+if(!synth)document.getElementById("vnote").textContent="Is browser mein voice preview available nahi hai. Chrome ya Edge use karo.";
+
+// ---------- Agents ----------
+const AGENTS=[
+ {icon:"🎙️",name:"Daily Voice Agent",tag:"Calls, reminders, alarm aur hands-free phone control.",f:["Voice se call & alarm","Smart reminders","Hands-free control"],
+  q:"Kal subah 6 baje alarm laga do aur Mom ko call karo",
+  a:"✅ Alarm set: kal subah 6:00 baje.\n📞 Mom ko call kar raha hoon…\n🔔 Kal shaam 5 baje reminder bhi lagana hai kya?"},
+ {icon:"📚",name:"Study & Exam Agent",tag:"Notes, doubts aur quick revision.",f:["Instant doubt solving","Short revision notes","Quick quiz mode"],
+  q:"Newton ke 3 laws simple Hindi mein samjhao",
+  a:"📘 Newton ke 3 Laws:\n1) Inertia: Koi cheez tab tak waisi hi rehti hai jab tak force na lage.\n2) F = m × a: Zyada force, zyada acceleration.\n3) Action–Reaction: Har action ka barabar aur ulta reaction.\n\nChaho to main 3 quick questions ka quiz bana dun?"},
+ {icon:"🎬",name:"Creator Agent",tag:"Reels/Shorts scripts, captions aur viral ideas.",f:["Reel & Shorts scripts","Catchy captions + hashtags","Viral idea generator"],
+  q:"Fitness reel ke liye 15 second ka script do",
+  a:"🎬 Hook (0-3s): \"Ye 1 galti aapki fitness kharab kar rahi hai!\"\n💪 Body (3-12s): Paani kam peena, neend poori na lena, aur skip karna warm-up.\n🔥 CTA (12-15s): \"Follow karo aur kal se badlav dekho!\"\n\nCaption: Chhoti aadatein, bada change 💥 #fitness #reels #hayatai"},
+ {icon:"💻",name:"Tech & Smart Helper",tag:"App setup, coding help aur quick answers.",f:["Coding help","App & phone setup","Quick tech answers"],
+  q:"JavaScript mein array ko reverse kaise karte hain?",
+  a:"💻 Use .reverse():\n\nconst arr=[1,2,3];\narr.reverse(); // [3,2,1]\n\nOriginal array change nahi karna ho to: [...arr].reverse()"}
+];
+const grid=document.getElementById("agentGrid"),pout=document.getElementById("pout");
+grid.innerHTML=AGENTS.map((a,i)=>`
+ <div class="card fade" data-i="${i}"><div class="ico">${a.icon}</div><h3>${a.name}</h3><p class="tag">${a.tag}</p>
+ <ul class="f">${a.f.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <button class="btn sm" data-i="${i}">Try Demo Prompt</button></div>`).join("");
+let timer;
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+grid.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-i]");if(!b)return;
+  const a=AGENTS[b.dataset.i];
+  grid.querySelectorAll(".card").forEach(c=>c.classList.remove("sel"));
+  b.closest(".card").classList.add("sel");
+  clearInterval(timer);
+  pout.innerHTML=`<div class="q">👤 You: ${esc(a.q)}</div><div style="white-space:pre-wrap" id="typed"></div>`;
+  const t=document.getElementById("typed");let i=0;
+  timer=setInterval(()=>{t.textContent=a.a.slice(0,++i);if(i>=a.a.length)clearInterval(timer)},18);
+  document.getElementById("preview").scrollIntoView({behavior:"smooth",block:"nearest"});
+  localStorage.setItem("hayatAgent",a.name);
+});
+
+// ---------- Stats counter ----------
+(function(){const el=document.getElementById("users"),end=10000;let n=0;
+ const io=new IntersectionObserver(en=>{if(en[0].isIntersecting){io.disconnect();
+  const t=setInterval(()=>{n+=end/60;if(n>=end){n=end;clearInterval(t)}el.textContent=Math.round(n).toLocaleString("en-IN")+"+"},25)}});
+ io.observe(el)})();
+
+// ---------- Scroll reveal ----------
+const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("show");ro.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll(".fade").forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
